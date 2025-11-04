@@ -1,0 +1,34 @@
+<div class="menu-container">
+  <div *ngIf="loading" class="loading">Loading menu items...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div class="menu-grid" *ngIf="!loading && menuItems.length > 0">
+    <div *ngFor="let item of menuItems" class="menu-card">
+      <!-- Photo Section -->
+      <div class="menu-photo">
+        <img 
+          *ngIf="item.photoUrl; else placeholderPhoto"
+          [src]="item.photoUrl" 
+          [alt]="item.photoAlt || 'Photo of ' + item.name"
+          class="menu-image"
+          loading="lazy">
+        <ng-template #placeholderPhoto>
+          <div class="placeholder-photo">
+            <span class="placeholder-icon">🍽️</span>
+            <span class="placeholder-text">No Photo</span>
+          </div>
+        </ng-template>
+      </div>
+      
+      <!-- Content Section -->
+      <div class="menu-content">
+        <h3 class="menu-name">{{ item.name }}</h3>
+        <span class="menu-type">{{ item.type }}</span>
+        <p class="menu-description">{{ item.description }}</p>
+        <div class="menu-meta">
+          <small class="menu-date">Added: {{ item.dateAdded | date:'MMM d, y' }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
